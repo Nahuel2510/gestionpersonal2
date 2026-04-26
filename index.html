@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>maqueta-completa-con-subcategorias-y-subcarpetas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{--bg:#f5f7fb;--surface:#ffffff;--surface-2:#eff4fa;--surface-3:#e5edf6;--text:#132033;--muted:#64748b;--line:#d7e0ea;--primary:#31c5df;--shadow:0 16px 40px rgba(16,24,40,.10)}
+    [data-theme="dark"]{--bg:#07101a;--surface:#0b1522;--surface-2:#101b2c;--surface-3:#152638;--text:#eef5ff;--muted:#90a3ba;--line:#1f3249;--primary:#32c9e3;--shadow:0 18px 44px rgba(0,0,0,.34)}
+    *{box-sizing:border-box}html,body{margin:0;padding:0;font-family:'Satoshi',system-ui,sans-serif;background:radial-gradient(circle at top left, rgba(50,201,227,.10), transparent 25%),var(--bg);color:var(--text)}body{min-height:100vh}
+    .app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;padding:24px 18px;border-right:1px solid var(--line);background:linear-gradient(180deg,#08111d 0%, #060c14 100%)}
+    .brand{display:flex;gap:12px;align-items:center;margin-bottom:18px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--primary),#6d5dfc);display:grid;place-items:center;font-weight:900;color:#041018}.brand h1{margin:0;font-size:1.14rem}.brand p{margin:4px 0 0;color:var(--muted);font-size:.92rem;line-height:1.35}
+    .label{color:var(--muted);text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;margin:18px 10px 10px}.nav a{display:block;text-decoration:none;color:var(--text);padding:13px 14px;border-radius:16px;border:1px solid transparent;margin:6px 0;cursor:pointer}.nav a:hover,.nav a.active{background:var(--surface-2);border-color:var(--line)}
+    .main{padding:22px}.topbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}.search{flex:1;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);padding:14px 16px;border-radius:18px;box-shadow:var(--shadow);color:var(--muted)}.mobile-menu-toggle{display:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);box-shadow:var(--shadow)}.mobile-menu-toggle span{display:block;width:16px;height:2px;background:currentColor;border-radius:999px;position:relative}.mobile-menu-toggle span::before,.mobile-menu-toggle span::after{content:'';position:absolute;left:0;width:16px;height:2px;background:currentColor;border-radius:999px}.mobile-menu-toggle span::before{top:-5px}.mobile-menu-toggle span::after{top:5px}.edit-actions-modal{position:fixed;inset:0;background:rgba(3,8,14,.56);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:14px}.edit-actions-modal.open{display:flex}.edit-sheet{width:min(100%,520px);background:var(--surface);border:1px solid var(--line);border-radius:22px 22px 16px 16px;padding:16px;box-shadow:0 30px 60px rgba(0,0,0,.35)}.edit-sheet h4{margin:0 0 6px;font-size:1rem}.edit-sheet p{margin:0 0 12px;color:var(--muted);font-size:.84rem}.edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.edit-close{margin-top:12px;width:100%}.mini-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.mini-actions .btn{padding:7px 8px;font-size:.72rem;min-height:34px}.action-toolbar{display:flex;justify-content:flex-end;align-items:flex-start;margin-top:8px}.action-toolbar .btn{width:auto;min-width:92px;padding:6px 12px;font-size:.72rem;min-height:30px;border-radius:999px;background:rgba(49,197,223,.92);color:#08202a;box-shadow:none}.action-toolbar .btn:hover{transform:none}.finance-modal{position:fixed;inset:0;background:rgba(3,8,14,.58);display:none;align-items:flex-end;justify-content:center;z-index:70;padding:14px}.finance-modal.open{display:flex}.finance-sheet{width:min(100%,560px);background:var(--surface);border:1px solid var(--line);border-radius:22px 22px 16px 16px;padding:16px;box-shadow:0 30px 60px rgba(0,0,0,.35)}.finance-sheet h4{margin:0 0 6px;font-size:1rem}.finance-sheet p{margin:0 0 12px;color:var(--muted);font-size:.84rem}.finance-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}.finance-form input,.finance-form select,.finance-form textarea{width:100%;background:var(--surface-2);border:1px solid var(--line);color:var(--text);padding:10px 11px;border-radius:12px;font:inherit;font-size:.84rem}.finance-form textarea{grid-column:1/-1;min-height:78px;resize:vertical}.attachment-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;grid-column:1/-1}.attachment-actions .btn{padding:7px 8px;font-size:.72rem;min-height:34px}.uploaded-files{grid-column:1/-1;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}.uploaded-files strong{display:block;font-size:.78rem;margin-bottom:6px}.uploaded-files ul{list-style:none;display:grid;gap:6px;color:var(--muted);font-size:.76rem}.finance-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.category-dash{margin-top:10px;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:none;display:none}.category-dash.open{display:block}.category-dash h3{margin:0 0 2px;font-size:1rem}.category-dash p{margin:0 0 10px;color:var(--muted);font-size:.78rem;line-height:1.25}.dash-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.dash-filters input,.dash-filters select{width:100%;background:var(--surface-2);border:1px solid var(--line);color:var(--text);padding:9px 11px;border-radius:12px;font:inherit;font-size:.82rem}.dash-top-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.dash-top-actions .btn{padding:7px 10px;min-height:32px;font-size:.72rem}.dash-chart-wrap{padding:10px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}.search input{flex:1;border:none;outline:none;background:transparent;color:var(--text);font-size:1rem}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.btn{border:none;cursor:pointer;font:inherit;font-weight:800;padding:12px 16px;border-radius:16px;min-height:44px}.btn.primary{background:var(--primary);color:#06151b}.btn.secondary{background:var(--surface);color:var(--text);border:1px solid var(--line)}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+    .view{display:none}.view.active{display:block}.hero{background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.58)),var(--hero-image) center/cover;border:1px solid rgba(255,255,255,.08);border-radius:30px;min-height:230px;padding:28px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;box-shadow:var(--shadow)}.hero-copy{max-width:780px}.eyebrow{margin:0 0 8px;text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;color:#baf7ff}.hero h2{margin:0 0 10px;font-size:3rem;line-height:1}.hero p{margin:0;color:#dce6f4;max-width:60ch}
+    .section{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow)}.section-header{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:16px}.section-header h3{margin:0 0 6px;font-size:1.55rem}.section-header p{margin:0;color:var(--muted)}.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border-radius:999px;background:rgba(50,201,227,.12);border:1px solid rgba(50,201,227,.22);color:var(--primary);font-size:.78rem;font-weight:800;margin-bottom:10px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card{background:var(--surface-2);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer}.card:hover{transform:translateY(-2px);transition:.18s ease}.cover{height:110px;background:linear-gradient(135deg, rgba(50,201,227,.18), rgba(109,93,252,.18))}.body{padding:16px}.body h4{margin:0 0 8px;font-size:1.16rem}.body p{margin:0;color:var(--muted);min-height:44px}.meta{display:flex;justify-content:space-between;gap:8px;margin-top:12px;color:var(--muted);font-size:.82rem}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:20px}.table-wrap table{width:100%;border-collapse:collapse}.table-wrap th,.table-wrap td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}.table-wrap th{background:var(--surface-2);font-size:.86rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.table-wrap tr:last-child td{border-bottom:none}
+    .crumbs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.crumbs span{padding:7px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);font-size:.82rem;font-weight:800}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.kpi{padding:18px;border-radius:22px;background:var(--surface-2);border:1px solid var(--line)}.kpi span{color:var(--muted);font-size:.9rem}.kpi strong{display:block;font-size:1.6rem;margin-top:8px}
+    .cover.personal{background:url('https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?auto=format&fit=crop&w=1200&q=80') center/cover}.cover.seren{background:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80') center/cover}.cover.bialet{background:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80') center/cover}.cover.banfield{background:url('https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=80') center/cover}.cover.docs{background:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80') center/cover}.cover.auto{background:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80') center/cover}.cover.house{background:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80') center/cover}.cover.clients{background:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80') center/cover}.cover.sport{background:url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80') center/cover}.cover.poliza{background:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80') center/cover}.cover.foto{background:url('https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1200&q=80') center/cover}.cards-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat{padding:18px;border-radius:22px;background:var(--surface-2);border:1px solid var(--line)}.stat small{display:block;color:var(--muted);font-size:.88rem}.stat strong{display:block;font-size:1.65rem;margin-top:8px}.green{color:#22c55e}.red{color:#ef4444}.blue{color:#60a5fa}.layout-2{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:18px}.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.filters input,.filters select,.settings-grid input,.settings-grid textarea{width:100%;background:var(--surface-2);border:1px solid var(--line);color:var(--text);padding:13px 14px;border-radius:16px;font:inherit}.settings-grid textarea{min-height:100px;resize:vertical}.config-blocks{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.settings-grid{display:grid;gap:14px}.upload-card{padding:16px;border-radius:18px;background:var(--surface-2);border:1px solid var(--line)}.image-picker{margin-top:14px}.image-picker h5{margin:0 0 8px;font-size:.95rem}.image-picker p{margin:0 0 12px;color:var(--muted)}.image-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.image-option{padding:10px;border-radius:16px;background:rgba(255,255,255,.02);border:1px solid var(--line)}.image-option.active{border-color:rgba(50,201,227,.35)}.image-thumb{height:88px;border-radius:14px;background-size:cover;background-position:center;margin-bottom:8px}.subcat-list{display:grid;gap:12px}.subcat-item,.help-item{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--surface-2)}.help-list{display:grid;gap:12px}.chart-box{padding:14px;border-radius:18px;background:var(--surface-2);border:1px solid var(--line)}.mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.setting-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--surface-2)}.setting-row span{color:var(--muted)}.catalog-card{padding:16px;border-radius:18px;background:var(--surface-2);border:1px solid var(--line)}
+    @media (max-width:1160px){.app{grid-template-columns:1fr}.sidebar{position:relative;height:auto;padding:18px 16px;border-right:none;border-bottom:1px solid var(--line)}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{margin:0}.hero{flex-direction:column;align-items:flex-start}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:760px){html,body{overflow-x:hidden;background:#02070d}.app{display:block;position:relative}.sidebar{display:none;position:fixed;top:10px;left:10px;right:10px;z-index:30;padding:12px 12px 10px;background:#0a1420;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.38)}.sidebar.open{display:block}.brand{gap:10px;margin-bottom:10px;padding:0 2px}.brand h1{font-size:.95rem}.brand p{font-size:.72rem;line-height:1.18}.logo{width:36px;height:36px;border-radius:12px;font-size:.78rem}.label{margin:10px 2px 6px;font-size:.64rem;color:#7187a0}.nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}.nav a{padding:8px 8px;border-radius:12px;text-align:center;font-size:.78rem;line-height:1.05;background:var(--surface);border-color:var(--line)}.main{padding:0 12px 20px}.topbar{display:grid;grid-template-columns:1fr 40px;align-items:center;margin-bottom:10px;gap:8px}.search{padding:10px 12px;border-radius:14px;background:var(--surface);box-shadow:none}.search input{font-size:.86rem}.mobile-menu-toggle{display:flex;box-shadow:none}.toolbar{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;grid-column:1 / -1}.toolbar .btn{width:100%;padding:8px 8px;font-size:.76rem;min-height:36px;border-radius:12px}.hero{padding:14px;min-height:auto;border-radius:18px;gap:10px;box-shadow:none}.hero-copy{max-width:100%}.hero .eyebrow{font-size:.64rem;margin-bottom:5px}.hero h2{font-size:1.56rem;line-height:1.02;margin-bottom:8px}.hero p{font-size:.84rem;max-width:100%;line-height:1.32}.section{margin-top:10px;padding:14px;border-radius:18px;box-shadow:none}.section-header{flex-direction:column;align-items:flex-start;margin-bottom:12px}.section-header h3{font-size:1rem;margin-bottom:4px}.section-header p{font-size:.82rem;line-height:1.3}.grid,.cards-4,.layout-2,.config-blocks,.filters,.image-catalog,.mini-grid{grid-template-columns:1fr;gap:10px}.kpis,.view#dashboard .kpis,.dashboard-kpis{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}.kpis > *,.view#dashboard .kpis > *,.dashboard-kpis > *{min-width:0;width:100%}.view#inicio .grid,.view[id^="cat-"] .grid,.view[id^="sub-"] .grid{grid-template-columns:1fr 1fr;gap:10px}.view#inicio .grid .card,.view[id^="cat-"] .grid .card,.view[id^="sub-"] .grid .card{min-width:0}.view#inicio .grid .body h4,.view[id^="cat-"] .grid .body h4,.view[id^="sub-"] .grid .body h4{font-size:.9rem}.view#inicio .grid .body p,.view[id^="cat-"] .grid .body p,.view[id^="sub-"] .grid .body p{font-size:.78rem}.view#inicio .grid .meta,.view[id^="cat-"] .grid .meta,.view[id^="sub-"] .grid .meta{font-size:.68rem}.card{border-radius:16px;box-shadow:none}.cover{height:84px}.body{padding:12px}.body h4{font-size:.94rem;margin-bottom:6px}.body p{min-height:auto;font-size:.82rem;line-height:1.26}.meta{font-size:.72rem;flex-wrap:wrap;margin-top:10px}.crumbs{gap:4px;margin-bottom:8px}.crumbs span{font-size:.68rem;padding:5px 7px;border-radius:999px}.badge{font-size:.66rem;padding:5px 8px;margin-bottom:8px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px}.table-wrap table{min-width:560px}.table-wrap th,.table-wrap td{padding:9px 10px;font-size:.76rem}.stat{padding:12px;border-radius:16px;box-shadow:none;min-width:0}.stat small,.kpi span{font-size:.72rem}.stat strong,.kpi strong{font-size:1.02rem;margin-top:6px}.kpi{padding:12px;border-radius:16px}.upload-card,.catalog-card,.subcat-item,.help-item,.setting-row,.chart-box{border-radius:14px;padding:12px}.help-item,.subcat-item,.setting-row{font-size:.8rem;line-height:1.28}.image-thumb{height:72px}.btn{border-radius:12px}.chart-box canvas{max-height:220px}.subcat-item .btn,.setting-row .btn{padding:7px 10px;font-size:.72rem;min-height:34px}.mini-actions{grid-template-columns:repeat(3,1fr);gap:8px}.mini-actions .btn{font-size:.68rem;padding:7px 5px;min-height:32px}.action-toolbar{justify-content:flex-end;margin-top:6px}.action-toolbar .btn{min-width:84px;padding:5px 10px;font-size:.68rem;min-height:28px}.finance-form{grid-template-columns:1fr 1fr}.attachment-actions{grid-template-columns:repeat(3,1fr)}.finance-actions{grid-template-columns:1fr 1fr}.dash-filters{grid-template-columns:1fr 1fr}.category-dash{padding:12px;border-radius:16px}.category-dash h3{font-size:.94rem}.category-dash p{font-size:.76rem}.dash-top-actions .btn{font-size:.68rem;padding:6px 9px;min-height:30px}.dash-chart-wrap canvas{max-height:180px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="mobileSidebar">
+      <div class="brand"><div class="logo">GP</div><div><h1>Gestión Personal</h1><p>Versión completa con categorías, subcategorías y subcarpetas internas.</p></div></div>
+      <div class="label">Principal</div>
+      <nav class="nav">
+        <a class="active" data-view="inicio">Inicio</a>
+        <a data-view="dashboard-general">Dashboard general</a>
+        <a data-view="configuraciones">Configuraciones</a>
+        <a data-view="ayuda">Ayuda</a>
+      </nav>
+      <div class="label">Categorías</div>
+      <nav class="nav">
+        <a data-view="cat-personal">Personal</a>
+        <a data-view="cat-serendipia">Serendipia</a>
+        <a data-view="cat-bialet">Cabañas Bialet</a>
+        <a data-view="cat-banfield">Banfield</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <label class="search"><span>🔎</span><input value="Buscar categorías, subcategorías, carpetas, archivos o notas..." /></label>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menú"><span></span></button>
+        <div class="toolbar"><button class="btn ghost" id="themeBtn">Modo</button><button class="btn secondary">Admin</button></div>
+      </div>
+
+      <section class="view active" id="inicio">
+        <div class="hero" style="--hero-image:url('https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?auto=format&fit=crop&w=1600&q=80')"><div class="hero-copy"><p class="eyebrow">Inicio</p><h2>Gestión integral personal y documental</h2><p>Inicio separado, como pediste. Desde acá entrás a cada categoría y después bajás a subcategorías y subcarpetas.</p></div><div class="toolbar"><button class="btn primary">Crear nueva categoría</button><button class="btn secondary" data-view="dashboard">Ver dashboard general</button></div></div>
+        <section class="section"><div class="section-header"><div><h3>Categorías</h3><p>Portada general del sistema sin mezclarla con las páginas internas.</p></div></div><div class="grid"><article class="card" data-go="cat-personal"><div class="cover personal"></div><div class="body"><h4>Personal</h4><p>Documentación privada y organización personal.</p><div class="meta"><span>3 subcategorías</span><span>28 docs</span></div></div></article><article class="card" data-go="cat-serendipia"><div class="cover seren"></div><div class="body"><h4>Serendipia</h4><p>Negocio, clientes, vehículos y operación diaria.</p><div class="meta"><span>4 subcategorías</span><span>41 docs</span></div></div></article><article class="card" data-go="cat-bialet"><div class="cover bialet"></div><div class="body"><h4>Cabañas Bialet</h4><p>Alquileres, mantenimiento y documentación del inmueble.</p><div class="meta"><span>4 subcategorías</span><span>34 docs</span></div></div></article><article class="card" data-go="cat-banfield"><div class="cover banfield"></div><div class="body"><h4>Banfield</h4><p>Obra, propiedad, servicios y administración general.</p><div class="meta"><span>4 subcategorías</span><span>25 docs</span></div></div></article></div></section>
+      </section>
+
+      <section class="view" id="dashboard-general">
+        <div class="section">
+          <div class="section-header"><div><h3>Dashboard general</h3><p>Tablero consolidado de todas las categorías. El reporte PDF o Excel debe exportar exactamente lo que esté mostrando según los filtros aplicados.</p></div></div>
+          <div class="cards-4">
+            <div class="stat"><small>Ingresos totales</small><strong class="green">$4.850.000</strong></div>
+            <div class="stat"><small>Egresos totales</small><strong class="red">$2.980.000</strong></div>
+            <div class="stat"><small>Resultado neto</small><strong class="blue">$1.870.000</strong></div>
+            <div class="stat"><small>Movimientos visibles</small><strong>126</strong></div>
+          </div>
+          <div class="layout-2">
+            <div class="section" style="margin-top:18px">
+              <h3 style="margin-top:0">Evolución mensual</h3>
+              <p style="color:var(--muted)">Comparación visual entre ingresos y egresos según filtros globales.</p>
+              <div class="chart-box"><canvas id="generalChart" height="140"></canvas></div>
+            </div>
+            <div class="section" style="margin-top:18px">
+              <h3 style="margin-top:0">Distribución por categoría</h3>
+              <p style="color:var(--muted)">Participación porcentual del total consolidado.</p>
+              <div class="chart-box"><canvas id="pieChart" height="220"></canvas></div>
+            </div>
+          </div>
+          <div class="layout-2">
+            <div class="section" style="margin-top:0">
+              <h3 style="margin-top:0">Filtros globales</h3>
+              <p style="color:var(--muted)">La exportación debe tomar este mismo resultado filtrado.</p>
+              <div class="filters">
+                <input type="date" value="2026-04-01">
+                <input type="date" value="2026-04-26">
+                <select><option>Todas las categorías</option><option>Personal</option><option>Serendipia</option><option>Cabañas Bialet</option><option>Banfield</option></select>
+                <select><option>Ingreso y egreso</option><option>Solo ingresos</option><option>Solo egresos</option></select>
+              </div>
+              <div class="toolbar" style="margin-bottom:16px"><button class="btn primary">Reporte PDF</button><button class="btn secondary">Reporte Excel</button></div>
+              <div class="table-wrap"><table><thead><tr><th>Filtro</th><th>Valor activo</th></tr></thead><tbody><tr><td>Fecha desde</td><td>01/04/2026</td></tr><tr><td>Fecha hasta</td><td>26/04/2026</td></tr><tr><td>Categoría</td><td>Todas las categorías</td></tr><tr><td>Tipo</td><td>Ingreso y egreso</td></tr></tbody></table></div>
+            </div>
+            <div class="section" style="margin-top:0">
+              <h3 style="margin-top:0">Lectura rápida</h3>
+              <p style="color:var(--muted)">Indicadores resumidos para interpretar el consolidado sin salir del tablero.</p>
+              <div class="mini-grid">
+                <div class="stat"><small>Categoría líder</small><strong>Serendipia</strong></div>
+                <div class="stat"><small>Mayor egreso</small><strong class="red">Salud</strong></div>
+                <div class="stat"><small>Mes más fuerte</small><strong class="blue">Febrero</strong></div>
+                <div class="stat"><small>Exportación lista</small><strong class="green">Sí</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="section" style="margin-top:18px">
+            <h3 style="margin-top:0">Movimientos consolidados</h3>
+            <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Categoría</th><th>Subcategoría</th><th>Tipo</th><th>Detalle</th><th>Monto</th></tr></thead><tbody><tr><td>26/04/2026</td><td>Serendipia</td><td>Automóvil</td><td>Ingreso</td><td>Alquiler Toyota Corolla</td><td class="green">+$280.000</td></tr><tr><td>25/04/2026</td><td>Personal</td><td>Salud</td><td>Egreso</td><td>Wiss Médica</td><td class="red">-$124.000</td></tr><tr><td>24/04/2026</td><td>Cabañas Bialet</td><td>Servicios</td><td>Egreso</td><td>EPEC</td><td class="red">-$86.500</td></tr></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="configuraciones">
+        <div class="section">
+          <div class="section-header"><div><h3>Configuraciones globales</h3><p>Desde acá se puede editar toda la pantalla de inicio, el nombre de la app, el logo superior izquierdo, banners, imágenes, categorías y textos generales.</p></div></div>
+          <div class="config-blocks">
+            <div class="section" style="margin-top:0">
+              <h3 style="margin-top:0">Editar pantalla de inicio</h3>
+              <div class="settings-grid">
+                <input placeholder="Nombre de la app: Gestión Personal">
+                <input placeholder="Texto secundario bajo el logo">
+                <input placeholder="Iniciales del logo: GP">
+                <div class="upload-card"><strong>Banner principal del inicio</strong><span style="color:var(--muted)">Subir imagen desde computadora o celular.</span><div style="margin-top:12px"><button class="btn primary">Subir imagen</button> <button class="btn secondary">Quitar</button></div>
+                  <div class="image-picker"><h5>Catálogo a mano</h5><p>Elegís la imagen acá mismo, dentro de configuración.</p><div class="image-catalog">
+                    <div class="image-option active"><div class="image-thumb" style="background-image:url('https://images.unsplash.com/photo-1516383607781-913a19294fd1?auto=format&fit=crop&w=900&q=80')"></div><span>Madera</span></div>
+                    <div class="image-option"><div class="image-thumb" style="background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80')"></div><span>Cabaña</span></div>
+                    <div class="image-option"><div class="image-thumb" style="background-image:url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=80')"></div><span>Auto</span></div>
+                    <div class="image-option"><div class="image-thumb" style="background-image:url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80')"></div><span>Personal</span></div>
+                  </div></div></div>
+                <textarea placeholder="Título grande del inicio"></textarea>
+                <textarea placeholder="Texto descriptivo del inicio"></textarea>
+                <div class="mini-grid">
+                  <div class="catalog-card"><strong>Imagen categoría Personal</strong><p style="color:var(--muted)">Reemplazar portada de la tarjeta Personal.</p><button class="btn primary">Subir imagen</button></div>
+                  <div class="catalog-card"><strong>Imagen categoría Serendipia</strong><p style="color:var(--muted)">Reemplazar portada de la tarjeta Serendipia.</p><button class="btn primary">Subir imagen</button></div>
+                  <div class="catalog-card"><strong>Imagen categoría Cabañas Bialet</strong><p style="color:var(--muted)">Reemplazar portada de la tarjeta Cabañas Bialet.</p><button class="btn primary">Subir imagen</button></div>
+                  <div class="catalog-card"><strong>Imagen categoría Banfield</strong><p style="color:var(--muted)">Reemplazar portada de la tarjeta Banfield.</p><button class="btn primary">Subir imagen</button></div>
+                </div>
+                <input placeholder="Orden de categorías">
+              </div>
+            </div>
+            <div class="section" style="margin-top:0">
+              <h3 style="margin-top:0">Editar categorías</h3>
+              <p style="color:var(--muted)">La subcategoría documental se edita dentro de cada categoría, no acá.</p>
+              <div class="subcat-list">
+                <div class="subcat-item"><span>Personal — banner, subtítulo, icono</span><button class="btn secondary">Editar</button></div>
+                <div class="subcat-item"><span>Serendipia — banner, subtítulo, icono</span><button class="btn secondary">Editar</button></div>
+                <div class="subcat-item"><span>Cabañas Bialet — banner, subtítulo, icono</span><button class="btn secondary">Editar</button></div>
+                <div class="subcat-item"><span>Banfield — banner, subtítulo, icono</span><button class="btn secondary">Editar</button></div>
+                <div class="subcat-item"><span>+ Nueva categoría</span><button class="btn primary">Crear</button></div>
+              </div>
+              <h3 style="margin:18px 0 10px">Ajustes globales</h3>
+              <div class="subcat-list">
+                <div class="setting-row"><div><strong>Permitir edición completa del inicio</strong><span> Activa o bloquea cambios visuales globales.</span></div><button class="btn secondary">Activo</button></div>
+                <div class="setting-row"><div><strong>Mostrar botón de fotografía</strong><span> Visible en categorías, subcategorías y subcarpetas.</span></div><button class="btn secondary">Sí</button></div>
+                <div class="setting-row"><div><strong>Modo administrador</strong><span> Habilita edición avanzada y creación de estructura.</span></div><button class="btn secondary">Encendido</button></div>
+                <div class="setting-row"><div><strong>Orden manual de categorías</strong><span> Define el orden del inicio y menú lateral.</span></div><button class="btn secondary">Configurar</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="ayuda">
+        <div class="section">
+          <div class="section-header"><div><h3>Ayuda</h3><p>Las explicaciones extensas salen de los botones y se concentran acá.</p></div></div>
+          <div class="help-list">
+            <div class="help-item"><strong>Ingreso/Egreso:</strong><span> la ventana debe ser simple, rápida y apta para celular, con fecha, monto, procedencia o destino, archivo y aclaración.</span></div>
+            <div class="help-item"><strong>Reportes:</strong><span> tanto en el dashboard general como en el dashboard por categoría, PDF y Excel deben exportar solo lo visible según el filtro aplicado.</span></div>
+            <div class="help-item"><strong>Centro documental:</strong><span> cada subcategoría puede contener notas, tablas simples, fotos, PDFs, archivos Office y carpetas internas.</span></div>
+            <div class="help-item"><strong>Configuración de subcategorías:</strong><span> se hace desde la propia categoría.</span></div>
+            <div class="help-item"><strong>Fotografía:</strong><span> sirve para escanear un documento o sacar una foto y adjuntarla en el nivel en el que estés parado.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="cat-personal">
+        <div class="hero" style="--hero-image:url('https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?auto=format&fit=crop&w=1600&q=80')"><div class="hero-copy"><p class="eyebrow">Categoría</p><h2>Personal</h2><p>Misma lógica documental para la categoría completa.</p></div><div class="toolbar action-toolbar"><button class="btn primary open-edit-actions">Editar</button></div></div>
+        <section class="section">
+          <div class="section-header"><div><h3>Ingresos y egresos - Personal</h3><p>Accesos directos a formularios y dashboard por categoría.</p></div></div>
+          <div class="mini-actions">
+            <button class="btn secondary open-income" data-category="Personal">Ingreso</button>
+            <button class="btn secondary open-expense" data-category="Personal">Egreso</button>
+            <button class="btn primary toggle-category-dashboard" data-target="dash-cat-personal">Dashboard</button>
+          </div>
+          <div class="category-dash" id="dash-cat-personal">
+            <h3>Dashboard - Personal</h3>
+            <p>Incluye exportación filtrada para PDF y Excel.</p>
+            <div class="dash-filters">
+              <input type="date" value="2026-04-01">
+              <input type="date" value="2026-04-26">
+              <select><option>Ingreso y egreso</option><option>Solo ingresos</option><option>Solo egresos</option></select>
+              <select><option>Todas las subcategorías</option><option>Subcategoría 1</option><option>Subcategoría 2</option></select>
+            </div>
+            <div class="dash-top-actions"><button class="btn primary">PDF</button><button class="btn secondary">Excel</button></div>
+            <div class="dash-chart-wrap"><canvas id="chart-cat-personal" height="180"></canvas></div>
+          </div>
+        </section>
+        <section class="section"><div class="section-header"><div><span class="badge">Subcategorías</span><h3>Subcategorías de Personal</h3><p>Ejemplo abierto y consistente con la estructura validada.</p></div></div><div class="grid"><article class="card" data-go="sub-personal-automovil"><div class="cover auto"></div><div class="body"><h4>Automóvil</h4><p>Carpetas internas, archivos, notas y fotos.</p><div class="meta"><span>6 carpetas</span><span>12 archivos</span></div></div></article><article class="card"><div class="cover docs"></div><div class="body"><h4>Documentación</h4><p>DNI, pasaporte y respaldos.</p><div class="meta"><span>5 carpetas</span><span>15 archivos</span></div></div></article><article class="card"><div class="cover clients"></div><div class="body"><h4>Salud</h4><p>Estudios, recetas y reintegros.</p><div class="meta"><span>4 carpetas</span><span>9 archivos</span></div></div></article></div></section>
+      </section>
+      <section class="view" id="sub-personal-automovil">
+        <div class="hero" style="--hero-image:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80')"><div class="hero-copy"><div class="crumbs"><span>Personal</span><span>Automóvil</span></div><p class="eyebrow">Subcategoría</p><h2>Automóvil</h2><p>Dentro de la subcategoría se ven primero las carpetas y después el contenido del nivel actual.</p></div><div class="toolbar action-toolbar"><button class="btn primary open-edit-actions">Editar</button></div></div>
+        <section class="section"><div class="section-header"><div><span class="badge">Carpetas primero</span><h3>Carpetas de Automóvil</h3><p>Acá podés seguir ordenando por carpetas internas.</p></div></div><div class="grid"><article class="card" data-go="folder-personal-polizas"><div class="cover poliza"></div><div class="body"><h4>Pólizas</h4><p>Seguros, renovaciones y comprobantes.</p><div class="meta"><span>14 archivos</span><span>2 subcarpetas</span></div></div></article><article class="card"><div class="cover docs"></div><div class="body"><h4>Patentes</h4><p>Pagos, deuda y comprobantes.</p><div class="meta"><span>11 archivos</span><span>1 subcarpeta</span></div></div></article><article class="card"><div class="cover foto"></div><div class="body"><h4>Fotos del auto</h4><p>Imágenes y evidencias visuales.</p><div class="meta"><span>32 imágenes</span><span>0 subcarpetas</span></div></div></article></div></section>
+      </section>
+      <section class="view" id="folder-personal-polizas">
+        <div class="hero" style="--hero-image:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=80')"><div class="hero-copy"><div class="crumbs"><span>Personal</span><span>Automóvil</span><span>Pólizas</span></div><p class="eyebrow">Subcarpeta</p><h2>Pólizas</h2><p>La misma lógica se repite adentro: subcarpetas primero, después archivos y notas.</p></div><div class="toolbar action-toolbar"><button class="btn primary open-edit-actions">Editar</button></div></div>
+        <section class="section"><div class="grid"><article class="card"><div class="cover docs"></div><div class="body"><h4>Vigentes 2026</h4><p>Pólizas activas y anexos.</p><div class="meta"><span>6 archivos</span><span>1 subcarpeta</span></div></div></article><article class="card"><div class="cover poliza"></div><div class="body"><h4>Históricas</h4><p>Versiones anteriores y renovaciones.</p><div class="meta"><span>5 archivos</span><span>0 subcarpetas</span></div></div></article></div></section>
+        <section class="section"><div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Tipo</th><th>Origen</th><th>Estado</th></tr></thead><tbody><tr><td>Póliza vigente abr 2026.pdf</td><td>PDF</td><td>Archivo subido</td><td>Activo</td></tr><tr><td>Escaneo frente póliza.jpg</td><td>Imagen</td><td>Fotografía</td><td>Adjuntado</td></tr><tr><td>Notas cobertura terceros</td><td>Nota</td><td>Bloc interno</td><td>Editado</td></tr></tbody></table></div></section>
+      </section>
+
+      <section class="view" id="cat-serendipia">
+        <div class="hero" style="--hero-image:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80')"><div class="hero-copy"><p class="eyebrow">Categoría</p><h2>Serendipia</h2><p>Mismo criterio visual y misma estructura documental.</p></div><div class="toolbar action-toolbar"><button class="btn primary open-edit-actions">Editar</button></div></div>
+        <section class="section">
+          <div class="section-header"><div><h3>Ingresos y egresos - Serendipia</h3><p>Accesos directos a formularios y dashboard por categoría.</p></div></div>
+          <div class="mini-actions">
+            <button class="btn secondary open-income" data-category="Serendipia">Ingreso</button>
+            <button class="btn secondary open-expense" data-category="Serendipia">Egreso</button>
+            <button class="btn primary toggle-category-dashboard" data-target="dash-cat-serendipia">Dashboard</button>
+          </div>
+          <div class="category-dash" id="dash-cat-serendipia">
+            <h3>Dashboard - Serendipia</h3>
+            <p>Incluye exportación filtrada para PDF y Excel.</p>
+            <div class="dash-filters">
+              <input type="date" value="2026-04-01">
+              <input type="date" value="2026-04-26">
+              <select><option>Ingreso y egreso</option><option>Solo ingresos</option><option>Solo egresos</option></select>
+              <select><option>Todas las subcategorías</option><option>Subcategoría 1</option><option>Subcategoría 2</option></select>
+            </div>
+            <div class="dash-top-actions"><button class="btn primary">PDF</button><button class="btn secondary">Excel</button></div>
+            <div class="dash-chart-wrap"><canvas id="chart-cat-serendipia" height="180"></canvas></div>
+          </div>
+        </section>
+        <section class="section"><div class="grid"><article class="card" data-go="sub-serendipia-vehiculos"><div class="cover auto"></div><div class="body"><h4>Vehículos</h4><p>Seguros, patentes y documentación operativa.</p><div class="meta"><span>6 carpetas</span><span>22 archivos</span></div></div></article><article class="card"><div class="cover clients"></div><div class="body"><h4>Clientes</h4><p>Fichas, contratos y seguimiento.</p><div class="meta"><span>4 carpetas</span><span>18 archivos</span></div></div></article></div></section>
+      </section>
+      <section class="view" id="sub-serendipia-vehiculos">
+        <div class="hero" style="--hero-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80')"><div class="hero-copy"><div class="crumbs"><span>Serendipia</span><span>Vehículos</span></div><p class="eyebrow">Subcategoría</p><h2>Vehículos</h2><p>La subcategoría muestra primero carpetas y después el contenido del nivel actual.</p></div><div class="toolbar action-toolbar"><button class="btn primary open-edit-actions">Editar</button></div></div>
+        <section class="section"><div class="grid"><article class="card" data-go="folder-serendipia-seguros"><div class="cover poliza"></div><div class="body"><h4>Seguros</h4><p>Pólizas, cuotas y siniestros.</p><div class="meta"><span>9 archivos</span><span>2 subcarpetas</span></div></div></article><article class="card"><div class="cover docs"></div><div class="body"><h4>Patentes</h4><p>Pagos y comprobantes.</p><div class="meta"><span>7 archivos</span><span>1 subcarpeta</span></div></div></article></div></section>
+      </section>
+      <section class="view" id="folder-serendipia-seguros">
+        <div class="hero" style="--hero-image:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=80')"><div class="hero-copy"><div class="crumbs"><span>Serendipia</span><span>Vehículos</span><span>Seguros</span></div><p class="eyebrow">Subcarpeta</p><h2>Seguros</h2><p>La subcarpeta interna repite el mismo patrón visual y funcional.</p></div><div class="toolbar action-toolbar"><button class="btn primary open-edit-actions">Editar</button></div></div>
+        <section class="section"><div class="grid"><article class="card"><div class="cover docs"></div><div class="body"><h4>Vigentes</h4><p>Pólizas activas y comprobantes.</p><div class="meta"><span>5 archivos</span><span>1 subcarpeta</span></div></div></article><article class="card"><div class="cover foto"></div><div class="body"><h4>Siniestros</h4><p>Fotos, reportes y seguimiento.</p><div class="meta"><span>6 archivos</span><span>0 subcarpetas</span></div></div></article></div></section>
+      </section>
+
+      <section class="view" id="cat-bialet">
+        <div class="hero" style="--hero-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1600&q=80')"><div class="hero-copy"><p class="eyebrow">Categoría</p><h2>Cabañas Bialet</h2><p>Mismo formato, ahora con ejemplo abierto de subcategoría y subcarpeta.</p></div><div class="toolbar action-toolbar"><button class="btn primary open-edit-actions">Editar</button></div></div>
+        <section class="section">
+          <div class="section-header"><div><h3>Ingresos y egresos - Cabañas Bialet</h3><p>Accesos directos a formularios y dashboard por categoría.</p></div></div>
+          <div class="mini-actions">
+            <button class="btn secondary open-income" data-category="Cabañas Bialet">Ingreso</button>
+            <button class="btn secondary open-expense" data-category="Cabañas Bialet">Egreso</button>
+            <button class="btn primary toggle-category-dashboard" data-target="dash-cat-bialet">Dashboard</button>
+          </div>
+          <div class="category-dash" id="dash-cat-bialet">
+            <h3>Dashboard - Cabañas Bialet</h3>
+            <p>Incluye exportación filtrada para PDF y Excel.</p>
+            <div class="dash-filters">
+              <input type="date" value="2026-04-01">
+              <input type="date" value="2026-04-26">
+              <select><option>Ingreso y egreso</option><option>Solo ingresos</option><option>Solo egresos</option></select>
+              <select><option>Todas las subcategorías</option><option>Subcategoría 1</option><option>Subcategoría 2</option></select>
+            </div>
+            <div class="dash-top-actions"><button class="btn primary">PDF</button><button class="btn secondary">Excel</button></div>
+            <div class="dash-chart-wrap"><canvas id="chart-cat-bialet" height="180"></canvas></div>
+          </div>
+        </section>
+        <section class="section"><div class="grid"><article class="card" data-go="sub-bialet-alquileres"><div class="cover house"></div><div class="body"><h4>Alquileres</h4><p>Reservas, contratos y pagos.</p><div class="meta"><span>5 carpetas</span><span>13 archivos</span></div></div></article><article class="card"><div class="cover docs"></div><div class="body"><h4>Servicios e impuestos</h4><p>Luz, gas, agua y rentas.</p><div class="meta"><span>4 carpetas</span><span>10 archivos</span></div></div></article></div></section>
+      </section>
+      <section class="view" id="sub-bialet-alquileres">
+        <div class="hero" style="--hero-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1600&q=80')"><div class="hero-copy"><div class="crumbs"><span>Cabañas Bialet</span><span>Alquileres</span></div><p class="eyebrow">Subcategoría</p><h2>Alquileres</h2><p>La subcategoría baja a carpetas internas antes de mostrar el contenido.</p></div><div class="toolbar action-toolbar"><button class="btn primary open-edit-actions">Editar</button></div></div>
+        <section class="section"><div class="grid"><article class="card" data-go="folder-bialet-reservas"><div class="cover docs"></div><div class="body"><h4>Reservas</h4><p>Consultas, confirmaciones y pagos.</p><div class="meta"><span>8 archivos</span><span>1 subcarpeta</span></div></div></article><article class="card"><div class="cover house"></div><div class="body"><h4>Contratos</h4><p>Firmados, modelos y anexos.</p><div class="meta"><span>6 archivos</span><span>0 subcarpetas</span></div></div></article></div></section>
+      </section>
+      <section class="view" id="folder-bialet-reservas">
+        <div class="hero" style="--hero-image:url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1600&q=80')"><div class="hero-copy"><div class="crumbs"><span>Cabañas Bialet</span><span>Alquileres</span><span>Reservas</span></div><p class="eyebrow">Subcarpeta</p><h2>Reservas</h2><p>Subcarpeta interna con el mismo sistema de acciones y jerarquía.</p></div><div class="toolbar action-toolbar"><button class="btn primary open-edit-actions">Editar</button></div></div>
+        <section class="section"><div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Tipo</th><th>Origen</th><th>Estado</th></tr></thead><tbody><tr><td>Reserva abril feriado.pdf</td><td>PDF</td><td>Archivo subido</td><td>Confirmada</td></tr><tr><td>Foto comprobante transferencia.jpg</td><td>Imagen</td><td>Fotografía</td><td>Adjuntado</td></tr><tr><td>Nota huésped cabaña 2</td><td>Nota</td><td>Bloc interno</td><td>Editada</td></tr></tbody></table></div></section>
+      </section>
+
+      <section class="view" id="cat-banfield">
+        <div class="hero" style="--hero-image:url('https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1600&q=80')"><div class="hero-copy"><p class="eyebrow">Categoría</p><h2>Banfield</h2><p>También incluye un ejemplo completo de subcategoría y subcarpeta interna.</p></div><div class="toolbar action-toolbar"><button class="btn primary open-edit-actions">Editar</button></div></div>
+        <section class="section">
+          <div class="section-header"><div><h3>Ingresos y egresos - Banfield</h3><p>Accesos directos a formularios y dashboard por categoría.</p></div></div>
+          <div class="mini-actions">
+            <button class="btn secondary open-income" data-category="Banfield">Ingreso</button>
+            <button class="btn secondary open-expense" data-category="Banfield">Egreso</button>
+            <button class="btn primary toggle-category-dashboard" data-target="dash-cat-banfield">Dashboard</button>
+          </div>
+          <div class="category-dash" id="dash-cat-banfield">
+            <h3>Dashboard - Banfield</h3>
+            <p>Incluye exportación filtrada para PDF y Excel.</p>
+            <div class="dash-filters">
+              <input type="date" value="2026-04-01">
+              <input type="date" value="2026-04-26">
+              <select><option>Ingreso y egreso</option><option>Solo ingresos</option><option>Solo egresos</option></select>
+              <select><option>Todas las subcategorías</option><option>Subcategoría 1</option><option>Subcategoría 2</option></select>
+            </div>
+            <div class="dash-top-actions"><button class="btn primary">PDF</button><button class="btn secondary">Excel</button></div>
+            <div class="dash-chart-wrap"><canvas id="chart-cat-banfield" height="180"></canvas></div>
+          </div>
+        </section>
+        <section class="section"><div class="grid"><article class="card" data-go="sub-banfield-obra"><div class="cover house"></div><div class="body"><h4>Obra y mejoras</h4><p>Avances, compras, contratistas y fotos.</p><div class="meta"><span>6 carpetas</span><span>14 archivos</span></div></div></article><article class="card"><div class="cover docs"></div><div class="body"><h4>Servicios</h4><p>Facturas y contratos de servicios.</p><div class="meta"><span>3 carpetas</span><span>8 archivos</span></div></div></article></div></section>
+      </section>
+      <section class="view" id="sub-banfield-obra">
+        <div class="hero" style="--hero-image:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80')"><div class="hero-copy"><div class="crumbs"><span>Banfield</span><span>Obra y mejoras</span></div><p class="eyebrow">Subcategoría</p><h2>Obra y mejoras</h2><p>Primero aparecen carpetas internas y después el contenido directo del nivel.</p></div><div class="toolbar action-toolbar"><button class="btn primary open-edit-actions">Editar</button></div></div>
+        <section class="section"><div class="grid"><article class="card" data-go="folder-banfield-materiales"><div class="cover docs"></div><div class="body"><h4>Materiales</h4><p>Compras, cotizaciones y stock.</p><div class="meta"><span>9 archivos</span><span>1 subcarpeta</span></div></div></article><article class="card"><div class="cover foto"></div><div class="body"><h4>Avances de obra</h4><p>Fotos, observaciones y seguimiento.</p><div class="meta"><span>12 imágenes</span><span>0 subcarpetas</span></div></div></article></div></section>
+      </section>
+      <section class="view" id="folder-banfield-materiales">
+        <div class="hero" style="--hero-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80')"><div class="hero-copy"><div class="crumbs"><span>Banfield</span><span>Obra y mejoras</span><span>Materiales</span></div><p class="eyebrow">Subcarpeta</p><h2>Materiales</h2><p>La navegación mantiene la misma estructura y las mismas acciones en todos los niveles.</p></div><div class="toolbar"><button class="btn primary">Nueva carpeta</button><button class="btn secondary">Nueva nota</button><button class="btn.secondary">Nueva tabla</button><button class="btn secondary">Subir archivo</button><button class="btn secondary">Fotografía</button></div></div>
+        <section class="section"><div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Tipo</th><th>Origen</th><th>Estado</th></tr></thead><tbody><tr><td>Presupuesto corralón abril.pdf</td><td>PDF</td><td>Archivo subido</td><td>Vigente</td></tr><tr><td>Foto ladrillos patio.jpg</td><td>Imagen</td><td>Fotografía</td><td>Adjuntado</td></tr><tr><td>Lista materiales cocina</td><td>Nota</td><td>Bloc interno</td><td>Actualizada</td></tr></tbody></table></div></section>
+      </section>
+    </main>
+  </div>
+  <div class="finance-modal" id="incomeModal" aria-hidden="true">
+    <div class="finance-sheet">
+      <h4>Ingreso</h4>
+      <p>Formulario de ingreso para la categoría seleccionada.</p>
+      <div class="finance-form">
+        <input type="date" value="2026-04-26">
+        <input type="number" placeholder="Monto">
+        <select><option>Procedencia</option><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option></select>
+        <select><option>Subcategoría</option><option>General</option><option>Automóvil</option><option>Documentación</option></select>
+        <input type="text" placeholder="Detalle">
+        <input type="text" placeholder="Referencia">
+        <textarea placeholder="Aclaración adicional"></textarea>
+        <div class="attachment-actions">
+          <button class="btn secondary">Subir archivo</button>
+          <button class="btn secondary">Foto</button>
+          <button class="btn secondary">Micrófono</button>
+        </div>
+        <div class="uploaded-files">
+          <strong>Archivos cargados</strong>
+          <ul><li>• comprobante-abril.pdf</li><li>• foto-ticket.jpg</li></ul>
+        </div>
+      </div>
+      <div class="finance-actions"><button class="btn primary">Guardar ingreso</button><button class="btn ghost close-finance">Cerrar</button></div>
+    </div>
+  </div>
+  <div class="finance-modal" id="expenseModal" aria-hidden="true">
+    <div class="finance-sheet">
+      <h4>Egreso</h4>
+      <p>Formulario de egreso para la categoría seleccionada.</p>
+      <div class="finance-form">
+        <input type="date" value="2026-04-26">
+        <input type="number" placeholder="Monto">
+        <select><option>Destino</option><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option></select>
+        <select><option>Subcategoría</option><option>General</option><option>Automóvil</option><option>Documentación</option></select>
+        <input type="text" placeholder="Detalle">
+        <input type="text" placeholder="Referencia">
+        <textarea placeholder="Aclaración adicional"></textarea>
+        <div class="attachment-actions">
+          <button class="btn secondary">Subir archivo</button>
+          <button class="btn secondary">Foto</button>
+          <button class="btn secondary">Micrófono</button>
+        </div>
+        <div class="uploaded-files">
+          <strong>Archivos cargados</strong>
+          <ul><li>• factura-servicio.pdf</li><li>• foto-comprobante.jpg</li></ul>
+        </div>
+      </div>
+      <div class="finance-actions"><button class="btn primary">Guardar egreso</button><button class="btn ghost close-finance">Cerrar</button></div>
+    </div>
+  </div>
+
+  <div class="edit-actions-modal" id="editActionsModal" aria-hidden="true">
+    <div class="edit-sheet">
+      <h4>Editar</h4>
+      <p>Desde acá se abren las mismas acciones de la app en este nivel.</p>
+      <div class="edit-grid">
+        <button class="btn primary">Nueva carpeta</button>
+        <button class="btn secondary">Nueva nota</button>
+        <button class="btn secondary">Nueva tabla</button>
+        <button class="btn secondary">Subir archivo</button>
+        <button class="btn secondary">Fotografía</button>
+      </div>
+      <button class="btn ghost edit-close" id="editActionsClose">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const views=document.querySelectorAll('.view');
+    const links=document.querySelectorAll('[data-view]');
+    function showView(id){views.forEach(v=>v.classList.toggle('active',v.id===id));links.forEach(l=>l.classList.toggle('active',l.dataset.view===id));}
+    links.forEach(l=>l.addEventListener('click',()=>showView(l.dataset.view)));
+    document.querySelectorAll('[data-go]').forEach(card=>card.addEventListener('click',()=>showView(card.dataset.go)));
+    document.getElementById('themeBtn').addEventListener('click',()=>{const root=document.documentElement;root.setAttribute('data-theme',root.getAttribute('data-theme')==='dark'?'light':'dark');});
+    const mobileMenuToggle=document.getElementById('mobileMenuToggle');
+    const mobileSidebar=document.getElementById('mobileSidebar');
+    if(mobileMenuToggle&&mobileSidebar){mobileMenuToggle.addEventListener('click',()=>mobileSidebar.classList.toggle('open'));
+      document.querySelectorAll('#mobileSidebar [data-view]').forEach(item=>item.addEventListener('click',()=>mobileSidebar.classList.remove('open')));}
+    const editModal=document.getElementById('editActionsModal');
+    const editClose=document.getElementById('editActionsClose');
+    document.querySelectorAll('.open-edit-actions').forEach(btn=>btn.addEventListener('click',()=>editModal&&editModal.classList.add('open')));
+    if(editClose&&editModal){editClose.addEventListener('click',()=>editModal.classList.remove('open')); editModal.addEventListener('click',e=>{if(e.target===editModal) editModal.classList.remove('open');});}
+    const incomeModal=document.getElementById('incomeModal');
+    const expenseModal=document.getElementById('expenseModal');
+    document.querySelectorAll('.open-income').forEach(btn=>btn.addEventListener('click',()=>incomeModal&&incomeModal.classList.add('open')));
+    document.querySelectorAll('.open-expense').forEach(btn=>btn.addEventListener('click',()=>expenseModal&&expenseModal.classList.add('open')));
+    document.querySelectorAll('.close-finance').forEach(btn=>btn.addEventListener('click',()=>{incomeModal&&incomeModal.classList.remove('open'); expenseModal&&expenseModal.classList.remove('open');}));
+    [incomeModal,expenseModal].forEach(modal=>modal&&modal.addEventListener('click',e=>{if(e.target===modal) modal.classList.remove('open');}));
+    document.querySelectorAll('.toggle-category-dashboard').forEach(btn=>btn.addEventListener('click',()=>{const target=document.getElementById(btn.dataset.target); if(target) target.classList.toggle('open');}));
+
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const g=document.getElementById("generalChart");
+    if(g){new Chart(g,{type:"bar",data:{labels:["Ene","Feb","Mar","Abr"],datasets:[{label:"Ingresos",data:[1320000,1410000,1080000,1040000],backgroundColor:"rgba(50,201,227,.75)",borderRadius:10},{label:"Egresos",data:[720000,810000,650000,800000],backgroundColor:"rgba(239,68,68,.75)",borderRadius:10}]},options:{responsive:true,plugins:{legend:{labels:{color:"#cfe3ff"}}},scales:{x:{ticks:{color:"#90a3ba"},grid:{color:"rgba(255,255,255,.06)"}},y:{ticks:{color:"#90a3ba"},grid:{color:"rgba(255,255,255,.06)"}}}});}
+    const p=document.getElementById("pieChart");
+    if(p){new Chart(p,{type:"doughnut",data:{labels:["Serendipia","Personal","Cabañas Bialet","Banfield"],datasets:[{data:[38,24,22,16],backgroundColor:["#32c9e3","#60a5fa","#22c55e","#f59e0b"],borderColor:["#0b1522"],borderWidth:6}]},options:{plugins:{legend:{position:"bottom",labels:{color:"#cfe3ff",padding:18}}},cutout:"62%",responsive:true}});}
+
+    ['cat-personal','cat-serendipia','cat-bialet','cat-banfield'].forEach(id=>{const c=document.getElementById('chart-'+id); if(c){new Chart(c,{type:'line',data:{labels:['01/04','08/04','15/04','22/04','26/04'],datasets:[{label:'Neto',data:[120000,95000,140000,110000,132000],borderColor:'#32c9e3',backgroundColor:'rgba(50,201,227,.18)',fill:true,tension:.35,pointRadius:3}]},options:{responsive:true,plugins:{legend:{labels:{color:'#cfe3ff'}}},scales:{x:{ticks:{color:'#90a3ba'},grid:{color:'rgba(255,255,255,.06)'}},y:{ticks:{color:'#90a3ba'},grid:{color:'rgba(255,255,255,.06)'}}}});}});
+  </script>
+</body>
+</html>
